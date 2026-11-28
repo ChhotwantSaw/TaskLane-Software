@@ -52,14 +52,14 @@ export default function BookingForm() {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 md:p-8" noValidate>
       {/* Honeypot: hidden from people, filled by bots */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      <input type="text" name="hp_x7" tabIndex={-1} autoComplete="new-password" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-2 text-lg font-semibold">Your details</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label htmlFor="name" className={label}>Name</label><input id="name" name="name" required autoComplete="name" className={field} /></div>
           <div><label htmlFor="email" className={label}>Work email</label><input id="email" name="email" type="email" required autoComplete="email" className={field} /></div>
-          <div><label htmlFor="phone" className={label}>Phone (optional)</label><input id="phone" name="phone" type="tel" autoComplete="tel" className={field} /></div>
+          <div><label htmlFor="phone" className={label}>Phone</label><input id="phone" name="phone" type="tel" required pattern="[0-9+\(\)\-\s]{7,20}" title="Enter a valid phone number" autoComplete="tel" className={field} /></div>
           <div><label htmlFor="company" className={label}>Company (optional)</label><input id="company" name="company" autoComplete="organization" className={field} /></div>
         </div>
         <div><label htmlFor="topic" className={label}>What would you like to talk about?</label>
@@ -67,8 +67,8 @@ export default function BookingForm() {
             <option value="" disabled>Select a topic</option>
             {TOPICS.map((t) => <option key={t}>{t}</option>)}
           </select></div>
-        <div><label htmlFor="message" className={label}>Where does your team lose time or leads? (optional)</label>
-          <textarea id="message" name="message" rows={4} className={field} /></div>
+        <div><label htmlFor="message" className={label}>Where does your team lose time or leads?</label>
+          <textarea id="message" name="message" rows={4} required minLength={10} className={field} /></div>
       </fieldset>
 
       <fieldset className="flex flex-col gap-4">

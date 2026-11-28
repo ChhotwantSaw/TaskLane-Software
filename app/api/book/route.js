@@ -9,7 +9,12 @@ export async function POST(req) {
   let b;
   try { b = await req.json(); } catch { return Response.json({ error: "Invalid request." }, { status: 400 }); }
 
-  if (b.website) return Response.json({ ok: true }); // honeypot: bots fill this hidden field
+  // Honeypot: a hidden field people never see. Its name is meaningless so browser autofill leaves it empty.
+  if (b.hp_x7) {
+    console.warn("Booking ignored: hidden honeypot field was filled (bot or autofill).");
+    return Response.json({ ok: true });
+  }
+  console.log("Booking request received for", clean(b.date, 10), clean(b.time, 5));
 
   const name = clean(b.name, 100);
   const email = clean(b.email, 150);
@@ -23,15 +28,18 @@ export async function POST(req) {
   const today = istToday();
   if (name.length < 2) return Response.json({ error: "Please enter your name." }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ error: "Please enter a valid email." }, { status: 400 });
+  const phoneDigits = phone.replace(/\D/g, "").length;
+  if (phoneDigits < 7 || phoneDigits > 15) return Response.json({ error: "Please enter a valid phone number." }, { status: 400 });
   if (!TOPICS.includes(topic)) return Response.json({ error: "Please choose a topic." }, { status: 400 });
+  if (message.length < 10) return Response.json({ error: "Please tell us a little about where your team loses time or leads." }, { status: 400 });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date <= today || date > addDays(today, MAX_DAYS_AHEAD))
     return Response.json({ error: "Please choose a date within the next 60 days." }, { status: 400 });
   if (!slotsFor(date).includes(time)) return Response.json({ error: "Please choose a time." }, { status: 400 });
 
   const when = `${date} at ${slotLabel(time)} IST`;
   const details = [
-    `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "-"}`, `Company: ${company || "-"}`,
-    `Topic: ${topic}`, `Preferred time: ${when}`, "", "What they want to improve:", message || "-",
+    `Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`, `Company: ${company || "-"}`,
+    `Topic: ${topic}`, `Preferred time: ${when}`, "", "What they want to improve:", message,
   ].join("\n");
 
   const { RESEND_API_KEY, RESEND_FROM, BOOKING_TO } = process.env;
@@ -47,7 +55,7 @@ export async function POST(req) {
   }
 
   const resend = new Resend(RESEND_API_KEY);
-  const from = RESEND_FROM || "Stellar Solutions <onboarding@resend.dev>";
+  const from = RESEND_FROM || "Stellar Solution <onboarding@resend.dev>";
 
   try {
     const notification = await resend.emails.send({
@@ -62,6 +70,7 @@ export async function POST(req) {
       console.error("Resend notification error:", notification.error);
       return Response.json({ error: "We could not send your request. Please email us directly." }, { status: 502 });
     }
+    console.log("Booking email accepted by Resend:", notification.data?.id, "to", bookingRecipients.join(", "));
   } catch (e) {
     console.error("Booking email failed:", e);
     return Response.json({ error: "We could not send your request. Please email us directly." }, { status: 502 });
@@ -75,6 +84,7 @@ export async function POST(req) {
     text: `Hi ${name},\n\nThanks for reaching out. We received your request for a free 30-minute call on ${when}. We will confirm the slot by email within one business day.\n\nYour details:\n${details}\n\nIf you need to change the time, just reply to this email.`,
   }).then((confirmation) => {
     if (confirmation.error) console.error("Resend confirmation error:", confirmation.error);
+    else console.log("Confirmation email accepted by Resend:", confirmation.data?.id, "to", email);
   }).catch((e) => console.error("Confirmation email failed:", e));
 
   return Response.json({ ok: true });

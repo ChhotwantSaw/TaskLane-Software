@@ -1,4 +1,5 @@
 import { brand } from "@/lib/content";
+import Logo from "@/components/Logo";
 
 export default function SiteHeader() {
   return (
@@ -9,9 +10,9 @@ export default function SiteHeader() {
           className="group inline-flex items-center gap-2 font-[var(--font-brand)] text-xl font-bold tracking-[0.12em] text-ink sm:text-2xl"
           aria-label={`${brand} home`}
         >
-          <span className="text-brand transition-transform duration-300 group-hover:rotate-12">✦</span>
+          <Logo className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:rotate-12" />
           <span className="bg-gradient-to-r from-ink via-brand to-ink bg-clip-text text-transparent">STELLAR</span>
-          <span className="text-sm font-medium tracking-[0.32em] text-muted">SOLUTIONS</span>
+          <span className="text-sm font-medium tracking-[0.32em] text-muted">SOLUTION</span>
         </a>
         <nav className="flex flex-wrap items-center gap-5 text-[15px] text-slate-700">
           <a href="/#software">Software</a>

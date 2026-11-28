@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-brand" });
 
 export const metadata = {
-  title: "Stellar Solutions | Software, Automation and AI",
+  title: "Stellar Solution | Software, Automation and AI",
   description:
     "Software, automation and AI for operations-heavy businesses: web apps, integrations, assistants and optimization tools.",
 };

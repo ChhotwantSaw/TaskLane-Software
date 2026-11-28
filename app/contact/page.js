@@ -1,7 +1,7 @@
 import BookingForm from "@/components/BookingForm";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { email, phone } from "@/lib/content";
+import { email, phone, phoneHref } from "@/lib/content";
 
 export const metadata = {
   title: "Book a free call | [Agency Name]",
@@ -22,7 +22,7 @@ export default function ContactPage() {
               <li>Fixed price before we build anything</li>
               <li>You own the code and accounts</li>
             </ul>
-            <p className="text-sm text-muted">Prefer email? Write to {email} or call {phone}.</p>
+            <p className="text-sm text-muted">Prefer email? Write to <a href={`mailto:${email}`} className="font-medium text-ink underline-offset-2 hover:underline">{email}</a> or call <a href={phoneHref} className="font-medium text-ink underline-offset-2 hover:underline">{phone}</a>.</p>
           </div>
           <BookingForm />
         </div>

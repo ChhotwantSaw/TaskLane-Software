@@ -3,7 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import HeroVisual from "@/components/HeroVisual";
 import Reveal from "@/components/Reveal";
 import DemoWatch from "@/components/DemoWatch";
-import { email, phone, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs, team } from "@/lib/content";
+import { email, phone, phoneHref, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs, team } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-6";
 const btn = "inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark";
@@ -195,7 +195,7 @@ export default function Home() {
             <h2 className="text-3xl font-bold tracking-tight">Tell us where your team loses time or leads</h2>
             <p className="text-lg leading-relaxed text-muted">Book a free 30-minute call. We will tell you honestly whether software, AI or neither is the right fit, and what it would take.</p>
             <a href="/contact" className={btn}>Pick a date and time</a>
-            <p className="text-sm text-muted">{email} &middot; {phone}</p>
+            <p className="text-sm text-muted"><a href={`mailto:${email}`} className="font-medium text-ink underline-offset-2 hover:underline">{email}</a> &middot; <a href={phoneHref} className="font-medium text-ink underline-offset-2 hover:underline">{phone}</a></p>
           </Reveal>
         </section>
       </main>

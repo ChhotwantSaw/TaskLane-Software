@@ -2,6 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import HeroVisual from "@/components/HeroVisual";
 import Reveal from "@/components/Reveal";
+import DemoWatch from "@/components/DemoWatch";
 import { email, phone, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs, team } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-6";
@@ -90,15 +91,15 @@ export default function Home() {
         <section id="demos" className="py-16">
           <div className={`${wrap} flex flex-col gap-8`}>
             <Reveal><h2 className="text-3xl font-bold tracking-tight">See it working</h2>
-              <p className="mt-3 max-w-xl text-lg text-muted">Sample projects we built to show our approach. Each is a demo, labeled as such.</p></Reveal>
+              <p className="mt-3 max-w-xl text-lg text-muted">Common problems and the kind of tool we build for each. Press play to watch a short walkthrough with sample data.</p></Reveal>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {demos.map((d, i) => (
                 <Reveal key={d.title} delay={(i % 3) * 90}>
                   <div className={card}>
-                    {d.video ? <video src={d.video} controls className="h-32 w-full rounded-lg object-cover" />
-                      : <div className="flex h-32 items-center justify-center rounded-lg bg-line text-sm text-muted">[Demo video]</div>}
+                    <DemoWatch demo={d} />
                     <p className="mt-2 text-sm font-semibold text-brand">{d.tag}</p>
                     <h3 className="text-lg font-semibold">{d.title}</h3>
+                    <p className="text-[15px] leading-relaxed text-ink"><span className="font-semibold">The problem: </span>{d.problem}</p>
                     <p className="leading-relaxed text-muted">{d.text}</p>
                   </div>
                 </Reveal>))}

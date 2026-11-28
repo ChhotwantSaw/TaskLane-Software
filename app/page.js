@@ -3,7 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import HeroVisual from "@/components/HeroVisual";
 import Reveal from "@/components/Reveal";
 import DemoWatch from "@/components/DemoWatch";
-import { email, phone, phoneHref, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs, team } from "@/lib/content";
+import { email, phone, phoneHref, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-6";
 const btn = "inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark";
@@ -156,25 +156,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-16">
-          <div className={`${wrap} flex flex-col gap-8`}>
-            <Reveal><h2 className="text-3xl font-bold tracking-tight">The people you will work with</h2>
-              <p className="mt-3 text-lg text-muted">A small team. You talk to the people who build your system.</p></Reveal>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {team.map((t, i) => (
-                <Reveal key={i} delay={i * 100}>
-                  <div className={card}>
-                    <div className="h-[72px] w-[72px] rounded-full bg-line" />
-                    <h3 className="text-lg font-semibold">{t.name}</h3>
-                    <p className="leading-relaxed text-muted">{t.role}. {t.text}{" "}
-                      {t.link && <a href={t.link} className="text-brand underline">LinkedIn</a>}</p>
-                  </div>
-                </Reveal>))}
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="bg-white py-16">
+        <section id="faq" className="border-t border-line bg-white py-16">
           <div className={`${wrap} flex max-w-3xl flex-col gap-8`}>
             <Reveal><h2 className="text-3xl font-bold tracking-tight">Questions business owners ask</h2></Reveal>
             <Reveal className="divide-y divide-line rounded-xl border border-line">

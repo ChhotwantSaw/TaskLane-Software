@@ -30,9 +30,7 @@ export default function Home() {
                 <a href="/contact" className={btn}>Book a free 30-min call</a>
                 <a href="#services" className={btn2}>See what we build</a>
               </div>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
-                <li>Free 30-minute call</li><li>Fixed price before we build</li><li>You own the code and accounts</li>
-              </ul>
+            
             </div>
             <div className="flex-1 basis-[340px] rounded-2xl bg-night p-8">
               <HeroVisual />

@@ -4,8 +4,11 @@ import SiteFooter from "@/components/SiteFooter";
 import { email, phone, phoneHref } from "@/lib/content";
 
 export const metadata = {
-  title: "Book a free call | [Agency Name]",
-  description: "Pick a date and time for a free 30-minute call about AI, automation or optimization.",
+  title: "Book a free 30-minute call",
+  description: "Book a free 30-minute call with Stellar Solution about custom software, automation, AI or optimization. Fixed price before we build.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact", title: "Book a free 30-minute call | Stellar Solution", description: "Free 30-minute call about custom software, automation, AI or optimization. Fixed price before we build." },
+  twitter: { card: "summary_large_image", title: "Book a free 30-minute call | Stellar Solution", description: "Free 30-minute call about custom software, automation, AI or optimization. Fixed price before we build." },
 };
 
 export default function ContactPage() {

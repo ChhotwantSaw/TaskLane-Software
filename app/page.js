@@ -3,6 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import HeroVisual from "@/components/HeroVisual";
 import Reveal from "@/components/Reveal";
 import DemoWatch from "@/components/DemoWatch";
+import { faqSchema, JsonLd } from "@/lib/seo";
 import { email, phone, phoneHref, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-6";
@@ -13,11 +14,12 @@ const card = "lift flex h-full flex-col gap-2 rounded-xl border border-line bg-w
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema} />
       <SiteHeader />
       <main>
         <section className="py-20 md:py-24">
           <div className={`${wrap} flex flex-wrap items-center gap-12`}>
-            <Reveal className="flex min-w-[300px] flex-1 basis-[480px] flex-col gap-6">
+            <div className="flex min-w-[300px] flex-1 basis-[480px] flex-col gap-6">
               <h1 className="text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
                 Software, automation and AI built for operations-heavy businesses
               </h1>
@@ -31,10 +33,10 @@ export default function Home() {
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
                 <li>Free 30-minute call</li><li>Fixed price before we build</li><li>You own the code and accounts</li>
               </ul>
-            </Reveal>
-            <Reveal delay={150} className="flex-1 basis-[340px] rounded-2xl bg-night p-8">
+            </div>
+            <div className="flex-1 basis-[340px] rounded-2xl bg-night p-8">
               <HeroVisual />
-            </Reveal>
+            </div>
           </div>
         </section>
 

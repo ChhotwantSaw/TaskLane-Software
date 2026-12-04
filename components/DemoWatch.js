@@ -30,7 +30,7 @@ export default function DemoWatch({ demo }) {
       <dialog ref={dialog} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === dialog.current) close(); }}
         aria-label={`${demo.title} demo`}
         className="m-auto w-[min(760px,calc(100vw-32px))] rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-night/70">
-        <div className="flex flex-col gap-4 p-4 sm:p-6">
+        {open && <div className="flex flex-col gap-4 p-4 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-brand">{demo.tag} · Demo</p>
@@ -40,11 +40,11 @@ export default function DemoWatch({ demo }) {
             <button type="button" onClick={close} aria-label="Close demo"
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-2xl text-muted transition hover:bg-line">×</button>
           </div>
-          {open && (demo.video
+          {demo.video
             ? <video src={demo.video} controls autoPlay className="w-full rounded-xl" />
-            : <DemoPlayer scene={scene} title={demo.title} />)}
+            : <DemoPlayer scene={scene} title={demo.title} />}
           <p className="text-xs text-muted">Illustrative walkthrough with sample data, showing the kind of tool we build.</p>
-        </div>
+        </div>}
       </dialog>
     </>
   );

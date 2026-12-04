@@ -7,7 +7,9 @@ html { scroll-behavior: smooth; }
 :focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
 
 /* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+@media (scripting: enabled) {
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+}
 .reveal.in { opacity: 1; transform: none; }
 
 /* Hover lift on cards */

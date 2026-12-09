@@ -1,0 +1,52 @@
+{
+  "_help": "Edit prices here. Leave startingPrice empty (\"\") to show 'Price on the demo call'. Example: \"14,999\". Set highlight to true on the package you want to stand out.",
+  "packages": [
+    {
+      "id": "website",
+      "name": "School Website",
+      "startingPrice": "",
+      "priceNote": "one time",
+      "highlight": false,
+      "includes": [
+        "Mobile-first website, up to 10 sections",
+        "Admission enquiry form",
+        "WhatsApp chat button",
+        "Google Business Profile setup",
+        "Photo gallery, events and notices",
+        "Hindi + English",
+        "Staff training"
+      ],
+      "cta": "Ask about this package"
+    },
+    {
+      "id": "website-payments",
+      "name": "Website + Online Payments",
+      "startingPrice": "",
+      "priceNote": "one time",
+      "highlight": true,
+      "includes": [
+        "Everything in School Website",
+        "Online fee payment by UPI, card and net banking",
+        "Instant receipts on WhatsApp and email",
+        "Fee reminders with pay links and late fee rules",
+        "Paid, pending and overdue report"
+      ],
+      "cta": "Ask about this package"
+    },
+    {
+      "id": "website-payments-whatsapp",
+      "name": "Website + Payments + WhatsApp Automation",
+      "startingPrice": "",
+      "priceNote": "one time",
+      "highlight": false,
+      "includes": [
+        "Everything in Website + Online Payments",
+        "24/7 WhatsApp admission bot",
+        "Attendance and pickup alerts",
+        "Daily class photo updates",
+        "Owner's weekly summary"
+      ],
+      "cta": "Ask about this package"
+    }
+  ]
+}

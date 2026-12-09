@@ -4,12 +4,27 @@ import HeroVisual from "@/components/HeroVisual";
 import Reveal from "@/components/Reveal";
 import DemoWatch from "@/components/DemoWatch";
 import { faqSchema, JsonLd } from "@/lib/seo";
-import { email, phone, phoneHref, serviceGroups, growth, engineering, stack, demos, commitments, steps, faqs } from "@/lib/content";
+import { email, phone, phoneHref, serviceGroups, stack, demos, commitments, steps, faqs } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-6";
 const btn = "inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark";
 const btn2 = "inline-flex min-h-[44px] items-center rounded-lg border border-slate-400 px-6 py-3 font-semibold transition hover:bg-line";
 const card = "lift flex h-full flex-col gap-2 rounded-xl border border-line bg-white p-6";
+// The homepage shows the featured demos; the rest open with "See more demos".
+const featured = demos.filter((d) => d.featured);
+const more = demos.filter((d) => !d.featured);
+
+function DemoCard({ d }) {
+  return (
+    <div className={card}>
+      <DemoWatch demo={d} />
+      <p className="mt-2 text-sm font-semibold text-brand">{d.tag}</p>
+      <h3 className="text-lg font-semibold">{d.title}</h3>
+      <p className="text-[15px] leading-relaxed text-ink"><span className="font-semibold">The problem: </span>{d.problem}</p>
+      <p className="leading-relaxed text-muted">{d.text}</p>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -47,79 +62,48 @@ export default function Home() {
         </section>
 
         <section id="services" className="py-20">
-          <div className={`${wrap} flex flex-col gap-14`}>
+          <div className={`${wrap} flex flex-col gap-10`}>
             <Reveal>
               <h2 className="text-3xl font-bold tracking-tight">What we build</h2>
               <p className="mt-3 max-w-2xl text-lg text-muted">Solid software first, with automation, AI and optimization added where they pay off.</p>
             </Reveal>
-            {serviceGroups.map((g) => (
-              <div key={g.id} id={g.id} className="flex flex-col gap-6">
-                <Reveal>
-                  <h3 className="text-2xl font-semibold">{g.title}</h3>
-                  <p className="mt-2 max-w-2xl text-muted">{g.text}</p>
-                </Reveal>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {g.items.map((s, i) => (
-                    <Reveal key={s.title} delay={(i % 3) * 90}>
-                      <div className={card}>
-                        <h4 className="text-lg font-semibold">{s.title}</h4>
-                        <p className="leading-relaxed text-muted">{s.text}</p>
-                      </div>
-                    </Reveal>))}
-                </div>
-              </div>))}
-          </div>
-        </section>
-
-        <section className="bg-white py-16">
-          <div className={`${wrap} flex flex-col gap-8`}>
-            <Reveal><h2 className="text-3xl font-bold tracking-tight">How most projects grow</h2>
-              <p className="mt-3 max-w-2xl text-lg text-muted">You do not need AI on day one. Most clients start with the problem and add to it as the foundation settles.</p></Reveal>
-            <ol className="grid gap-5 md:grid-cols-3">
-              {growth.map((g, i) => (
-                <Reveal key={g.title} delay={i * 120}>
-                  <li className={card}>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-[15px] font-bold text-night">{i + 1}</span>
-                    <h3 className="mt-1 text-lg font-semibold">{g.title}</h3>
+            <div className="grid gap-5 lg:grid-cols-3">
+              {serviceGroups.map((g, i) => (
+                <Reveal key={g.id} delay={i * 90}>
+                  <div id={g.id} className={`${card} scroll-mt-24 gap-3`}>
+                    <h3 className="text-xl font-semibold">{g.title}</h3>
                     <p className="leading-relaxed text-muted">{g.text}</p>
-                  </li>
+                    <ul className="mt-1 flex flex-col gap-2">
+                      {g.items.map((s) => (
+                        <li key={s.title} className="flex gap-2.5 text-[15px]">
+                          <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 10l4 4 8-8" /></svg>
+                          {s.title}
+                        </li>))}
+                    </ul>
+                  </div>
                 </Reveal>))}
-            </ol>
+            </div>
           </div>
         </section>
 
-        <section id="demos" className="py-16">
+        <section id="demos" className="border-y border-line bg-white py-16">
           <div className={`${wrap} flex flex-col gap-8`}>
             <Reveal><h2 className="text-3xl font-bold tracking-tight">See it working</h2>
               <p className="mt-3 max-w-xl text-lg text-muted">Common problems and the kind of tool we build for each. Press play to watch a short walkthrough with sample data.</p></Reveal>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {demos.map((d, i) => (
-                <Reveal key={d.title} delay={(i % 3) * 90}>
-                  <div className={card}>
-                    <DemoWatch demo={d} />
-                    <p className="mt-2 text-sm font-semibold text-brand">{d.tag}</p>
-                    <h3 className="text-lg font-semibold">{d.title}</h3>
-                    <p className="text-[15px] leading-relaxed text-ink"><span className="font-semibold">The problem: </span>{d.problem}</p>
-                    <p className="leading-relaxed text-muted">{d.text}</p>
-                  </div>
-                </Reveal>))}
+              {featured.map((d, i) => <Reveal key={d.title} delay={(i % 3) * 90}><DemoCard d={d} /></Reveal>)}
             </div>
-          </div>
-        </section>
-
-        <section id="engineering" className="bg-white py-16">
-          <div className={`${wrap} flex flex-col gap-8`}>
-            <Reveal><h2 className="text-3xl font-bold tracking-tight">Built like production software</h2>
-              <p className="mt-3 max-w-2xl text-lg text-muted">Whether it is an app or an AI assistant, it gets the same engineering care.</p></Reveal>
-            <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {engineering.map((e, i) => (
-                <Reveal key={e.title} delay={(i % 3) * 90}>
-                  <div className="flex gap-3">
-                    <svg viewBox="0 0 20 20" className="mt-1 h-5 w-5 shrink-0 text-teal" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 10l4 4 8-8" /></svg>
-                    <div><h3 className="font-semibold">{e.title}</h3><p className="mt-1 leading-relaxed text-muted">{e.text}</p></div>
-                  </div>
-                </Reveal>))}
-            </div>
+            {more.length > 0 && (
+              <details className="group">
+                <summary className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-400 px-5 font-semibold transition hover:bg-line">
+                  <span className="group-open:hidden">See {more.length} more demos</span><span className="hidden group-open:inline">Show fewer demos</span>
+                  <svg className="chev h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+                </summary>
+                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {more.map((d) => <DemoCard key={d.title} d={d} />)}
+                </div>
+              </details>
+            )}
           </div>
         </section>
 

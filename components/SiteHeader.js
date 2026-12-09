@@ -1,5 +1,6 @@
 import { brand } from "@/lib/content";
 import Logo from "@/components/Logo";
+import IndustriesMenu from "@/components/IndustriesMenu";
 
 export default function SiteHeader() {
   return (
@@ -14,15 +15,16 @@ export default function SiteHeader() {
           <span className="bg-gradient-to-r from-ink via-brand to-ink bg-clip-text text-transparent">STELLAR</span>
           <span className="text-sm font-medium tracking-[0.32em] text-muted">SOLUTION</span>
         </a>
-        <nav className="flex flex-wrap items-center gap-x-5 text-[15px] text-slate-700">
+        <nav className="flex flex-wrap items-center gap-x-3 text-sm text-slate-700">
           <a className="inline-flex min-h-[44px] items-center" href="/#software">Software</a>
           <a className="inline-flex min-h-[44px] items-center" href="/#automation">Automation &amp; AI</a>
           <a className="inline-flex min-h-[44px] items-center" href="/#optimization">Optimization</a>
+          <IndustriesMenu />
           <a className="inline-flex min-h-[44px] items-center" href="/#demos">Demos</a>
           <a className="inline-flex min-h-[44px] items-center" href="/#commitments">Commitments</a>
           <a className="inline-flex min-h-[44px] items-center" href="/#process">Process</a>
           <a className="inline-flex min-h-[44px] items-center" href="/#faq">FAQ</a>
-          <a href="/contact" className="inline-flex min-h-[44px] items-center rounded-lg bg-brand px-5 py-2.5 font-semibold text-white transition hover:bg-brand-dark">Book a free call</a>
+          <a href="/contact" className="inline-flex min-h-[44px] items-center rounded-lg bg-brand px-4 py-2.5 font-semibold text-white transition hover:bg-brand-dark">Book a free call</a>
         </nav>
       </div>
     </header>

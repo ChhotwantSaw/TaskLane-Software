@@ -2,6 +2,7 @@ import { Resend } from "resend";
 import { TOPICS, MAX_DAYS_AHEAD, slotLabel, istToday, addDays, slotsFor } from "@/lib/booking";
 import { siteUrl } from "@/lib/seo";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 
@@ -42,6 +43,7 @@ export async function POST(req) {
   }
   // At most 5 submissions per visitor per hour.
   if (!rateLimit(`ip:${clientIp(req)}`, 5, HOUR)) return fail("Too many requests. Please try again later or email us directly.", 429);
+  if (!(await verifyTurnstile(b.turnstile, clientIp(req)))) return fail("Please complete the quick check above the button and try again.", 400);
   console.log("Booking request received for", clean(b.date, 10), clean(b.time, 5));
 
   const name = clean(b.name, 100);
@@ -86,6 +88,9 @@ export async function POST(req) {
   }
 
   const resend = new Resend(RESEND_API_KEY);
+  // The visitor email greets by name only when it looks like a real name (at most 4 words,
+  // 40 characters), so the form cannot be used to send sentences to someone else's inbox.
+  const greetName = name.length <= 40 && name.split(/\s+/).length <= 4 ? name : "there";
   const from = RESEND_FROM || "Stellar Solution <onboarding@resend.dev>";
 
   try {
@@ -114,7 +119,7 @@ export async function POST(req) {
     subject: "We received your call request",
     // Only fixed wording, the validated name and the chosen slot. Free-text fields are never sent
     // to the visitor's address, so this form cannot be used to send arbitrary content to anyone.
-    text: `Hi ${name},\n\nThanks for reaching out. We received your request for a free 30-minute call on ${when} (${topic}). We will confirm the slot by email within one business day.\n\nIf you need to change the time, just reply to this email.\n\nStellar Solution`,
+    text: `Hi ${greetName},\n\nThanks for reaching out. We received your request for a free 30-minute call on ${when} (${topic}). We will confirm the slot by email within one business day.\n\nIf you need to change the time, just reply to this email.\n\nStellar Solution`,
   }).then((confirmation) => {
     if (confirmation.error) console.error("Resend confirmation error:", confirmation.error);
     else console.log("Confirmation email accepted by Resend:", confirmation.data?.id);

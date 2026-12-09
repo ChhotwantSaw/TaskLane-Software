@@ -1,5 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import Turnstile from "@/components/Turnstile";
+import { turnstileSiteKey } from "@/lib/turnstile";
 import { TOPICS, MAX_DAYS_AHEAD, slotLabel, istToday, addDays, slotsFor } from "@/lib/booking";
 
 const field = "w-full rounded-lg border border-slate-400 bg-white p-3 text-base";
@@ -12,6 +14,8 @@ export default function BookingForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [error, setError] = useState("");
   const [sent, setSent] = useState(null);
+  const [token, setToken] = useState("");
+  const check = useRef(null);
 
   const dateError = "";
 
@@ -21,18 +25,19 @@ export default function BookingForm() {
     const form = e.currentTarget;
     if (!date || dateError) { setError(dateError || "Please choose a date."); return; }
     if (!time) { setError("Please choose a time."); return; }
-    const data = { ...Object.fromEntries(new FormData(form)), date, time };
+    if (turnstileSiteKey && !token) { setError("Please complete the quick check above the button."); return; }
+    const data = { ...Object.fromEntries(new FormData(form)), date, time, turnstile: token };
     setStatus("sending");
     try {
       const res = await fetch("/api/book", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) { setError(out.error || "Something went wrong. Please try again."); setStatus("idle"); return; }
+      if (!res.ok) { setError(out.error || "Something went wrong. Please try again."); setStatus("idle"); check.current?.reset(); return; }
       setSent({ name: data.name, email: data.email, when: `${date} at ${slotLabel(time)} IST` });
       setStatus("sent");
     } catch {
-      setError("Network problem. Please try again."); setStatus("idle");
+      setError("Network problem. Please try again."); setStatus("idle"); check.current?.reset();
     }
   }
 
@@ -96,12 +101,15 @@ export default function BookingForm() {
 
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-medium text-red-800">{error}</p>}
 
+      <Turnstile ref={check} onToken={setToken} />
+
       <div className="flex flex-col gap-2">
         <button type="submit" disabled={status === "sending"}
           className="inline-flex min-h-[44px] w-fit items-center rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60">
           {status === "sending" ? "Sending..." : "Request this time"}
         </button>
         <p className="text-sm text-muted">This is a request. We confirm the slot by email within one business day.</p>
+        <p className="text-sm text-muted">We use your details only to reply to you. See our <a href="/privacy" className="font-medium text-ink underline underline-offset-2">privacy notice</a>.</p>
       </div>
     </form>
   );

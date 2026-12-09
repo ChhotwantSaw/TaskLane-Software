@@ -16,3 +16,8 @@ in the project's environment variables.
 ## Next steps
 - Add demo videos: put files in `public/` and set `video: "/demo1.mp4"` in `lib/content.js`
 - Add shadcn/ui or Motion later if you want richer components or animation
+
+## Schools offering
+The `/schools` page, the reusable school website template, the payment module and how to
+change prices, copy and gateway keys are documented in [docs/schools.md](docs/schools.md).
+Run the tests with `npm test`.

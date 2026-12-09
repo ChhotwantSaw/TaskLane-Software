@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 
 // Fades content in once as it scrolls into view. Respects reduced motion via CSS.
-export default function Reveal({ children, delay = 0, className = "" }) {
+export default function Reveal({ children, delay = 0, className = "", as: Tag = "div" }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -14,8 +14,8 @@ export default function Reveal({ children, delay = 0, className = "" }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <Tag ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
-    </div>
+    </Tag>
   );
 }

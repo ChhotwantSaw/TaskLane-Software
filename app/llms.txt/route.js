@@ -2,6 +2,7 @@
 // Generated from lib/content.js so it always matches the website.
 import { brand, email, phone, serviceGroups, commitments, steps, faqs, demos } from "@/lib/content";
 import { siteUrl, description } from "@/lib/seo";
+import { meta as schoolMeta, features as schoolFeatures, faqs as schoolFaqs } from "@/lib/schools/content";
 
 export const dynamic = "force-static";
 
@@ -18,6 +19,12 @@ export function GET() {
     "",
     "## Services",
     ...serviceGroups.flatMap((g) => ["", `### ${g.title}`, g.text, ...g.items.map((i) => `- ${i.title}: ${i.text}`)]),
+    "",
+    "## Websites for schools and preschools",
+    `Page: ${siteUrl}/schools`,
+    `${schoolMeta.description} Starting in Hazaribagh, Ranchi and Ramgarh (Jharkhand), available across India.`,
+    ...schoolFeatures.map((f) => `- ${f.title}: ${f.text}`),
+    ...schoolFaqs.flatMap((f) => ["", `### ${f.q}`, f.a]),
     "",
     "## Example projects (demos with sample data)",
     ...demos.map((d) => `- ${d.title}: Problem: ${d.problem} Solution: ${d.text}`),

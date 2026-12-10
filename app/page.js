@@ -129,12 +129,10 @@ export default function Home() {
               <p className="mt-3 text-lg text-muted">Five steps, with a fixed price agreed before any build starts.</p></Reveal>
             <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {steps.map((s, i) => (
-                <Reveal key={s.title} delay={i * 110}>
-                  <li className="flex flex-col gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-[15px] font-bold text-night">{i + 1}</span>
-                    <h3 className="text-lg font-semibold">{s.title}</h3>
-                    <p className="leading-relaxed text-muted">{s.text}</p>
-                  </li>
+                <Reveal as="li" key={s.title} delay={i * 110} className="flex flex-col gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-[15px] font-bold text-night">{i + 1}</span>
+                  <h3 className="text-lg font-semibold">{s.title}</h3>
+                  <p className="leading-relaxed text-muted">{s.text}</p>
                 </Reveal>))}
             </ol>
           </div>

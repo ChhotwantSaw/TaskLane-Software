@@ -51,7 +51,7 @@ export default function SchoolSite({ school }) {
   return (
     <div lang={hi ? "hi" : "en"} className="min-h-screen bg-[#FFFBF5] text-stone-900">
       {!embedded && (
-        <p className="bg-stone-900 px-4 py-2 text-center text-sm text-white">Sample website made by Stellar Solution. The school, names and numbers are made up.</p>
+        <aside aria-label="About this sample" className="bg-stone-900 px-4 py-2 text-center text-sm text-white">Sample website made by Stellar Solution. The school, names and numbers are made up.</aside>
       )}
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
 

@@ -1,11 +1,13 @@
 import { brand } from "@/lib/content";
+import { nav } from "@/lib/nav";
 import Logo from "@/components/Logo";
-import IndustriesMenu from "@/components/IndustriesMenu";
+import NavDropdown from "@/components/NavDropdown";
+import MobileNav from "@/components/MobileNav";
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
-      <div className="mx-auto flex min-h-[72px] w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+    <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
+      <div className="relative mx-auto flex min-h-[72px] w-full max-w-6xl items-center justify-between gap-4 px-6">
         <a
           href="/"
           className="group inline-flex items-center gap-2 font-[var(--font-brand)] text-xl font-bold tracking-[0.12em] text-ink sm:text-2xl"
@@ -15,17 +17,21 @@ export default function SiteHeader() {
           <span className="bg-gradient-to-r from-ink via-brand to-ink bg-clip-text text-transparent">STELLAR</span>
           <span className="text-sm font-medium tracking-[0.32em] text-muted">SOLUTION</span>
         </a>
-        <nav className="flex flex-wrap items-center gap-x-3 text-sm text-slate-700">
-          <a className="inline-flex min-h-[44px] items-center" href="/#software">Software</a>
-          <a className="inline-flex min-h-[44px] items-center" href="/#automation">Automation &amp; AI</a>
-          <a className="inline-flex min-h-[44px] items-center" href="/#optimization">Optimization</a>
-          <IndustriesMenu />
-          <a className="inline-flex min-h-[44px] items-center" href="/#demos">Demos</a>
-          <a className="inline-flex min-h-[44px] items-center" href="/#commitments">Commitments</a>
-          <a className="inline-flex min-h-[44px] items-center" href="/#process">Process</a>
-          <a className="inline-flex min-h-[44px] items-center" href="/#faq">FAQ</a>
-          <a href="/contact" className="inline-flex min-h-[44px] items-center rounded-lg bg-brand px-4 py-2.5 font-semibold text-white transition hover:bg-brand-dark">Book a free call</a>
+
+        <nav aria-label="Main" className="hidden items-center gap-1 text-[15px] text-slate-700 lg:flex">
+          {nav.map((g) =>
+            g.items ? (
+              <NavDropdown key={g.id} group={g} />
+            ) : (
+              <a key={g.href} href={g.href} className="inline-flex min-h-[44px] items-center rounded-lg px-3 transition hover:bg-slate-100 hover:text-ink">{g.label}</a>
+            )
+          )}
         </nav>
+
+        <div className="flex items-center gap-2">
+          <a href="/contact" className="hidden min-h-[44px] items-center rounded-lg bg-brand px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-dark sm:inline-flex">Book a free call</a>
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

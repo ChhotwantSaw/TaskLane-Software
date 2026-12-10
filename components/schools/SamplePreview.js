@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon, { WhatsAppIcon } from "./Icon";
 import { sectionCatalog, sampleSchool } from "@/lib/schools/sampleSchool";
-import { sample, whatsappNumber } from "@/lib/schools/content";
+import { sample } from "@/lib/schools/content";
 import { waLink, sectionsMessage } from "@/lib/schools/whatsapp";
 
 const DEVICES = {
@@ -12,7 +12,9 @@ const DEVICES = {
   desktop: { w: 1280, h: 800, bezel: 10, label: "Computer" },
 };
 
-export default function SamplePreview() {
+// whatsappNumber is passed in from the server page so this client component does not read
+// the (server-only) SITE_PHONE env var directly.
+export default function SamplePreview({ whatsappNumber }) {
   const [device, setDevice] = useState("phone");
   const [enabled, setEnabled] = useState(sampleSchool.sections);
   const [active, setActive] = useState("home");

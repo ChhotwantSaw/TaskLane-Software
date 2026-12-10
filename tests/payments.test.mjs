@@ -149,8 +149,8 @@ test("school template SEO data is consistent and has no reviews", () => {
 });
 
 test("WhatsApp links carry the chosen sections", () => {
-  const url = waLink("+91 87892 26360", sectionsMessage("Hi", ["Home", "Fees"]));
-  assert.ok(url.startsWith("https://wa.me/918789226360?text="));
+  const url = waLink("+91 89204 97324", sectionsMessage("Hi", ["Home", "Fees"]));
+  assert.ok(url.startsWith("https://wa.me/918920497324?text="));
   assert.equal(decodeURIComponent(url.split("text=")[1]), "Hi\n\nSections I want:\n- Home\n- Fees");
 });
 

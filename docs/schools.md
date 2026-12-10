@@ -32,7 +32,7 @@ Edit `lib/schools/content.js`. Notes:
 - `whatsappNumber` is used by every WhatsApp button. It defaults to the main site phone in
   `lib/content.js`, so the name, address and phone stay the same everywhere (this matters
   for Google). To use a different WhatsApp number, set it here as digits with the country
-  code, for example `"918789226360"`.
+  code, for example `"918920497324"`.
 - Keep visible copy free of technical words. Owners read this on a phone.
 
 ## Clone the template for a new school

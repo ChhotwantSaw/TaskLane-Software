@@ -147,7 +147,7 @@ export default function SchoolsPage() {
         <section id="sample" aria-labelledby="sample-title" className="scroll-mt-20 border-y border-line bg-gradient-to-b from-amber-50 to-paper py-16">
           <div className={`${wrap} flex flex-col gap-8`}>
             <Heading id="sample-title" title={c.sample.title} text={c.sample.text} />
-            <SamplePreview />
+            <SamplePreview whatsappNumber={c.whatsappNumber} />
           </div>
         </section>
 

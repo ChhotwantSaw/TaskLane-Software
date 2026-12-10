@@ -26,10 +26,16 @@ export default function DemoPlayer({ scene, title }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
 
-  // Scale the fixed 640x400 screen to the available width, like a video.
+  // Scale the fixed 640x400 screen to the available width, like a video. The screen's
+  // height comes from the CSS aspect-ratio below (not from `scale`), so changing the scale
+  // never changes the height — this avoids a width<->height feedback loop that made the
+  // player shake on browsers with classic (non-overlay) scrollbars.
   useLayoutEffect(() => {
     const el = outer.current;
-    const ro = new ResizeObserver(() => setScale(el.clientWidth / W));
+    const ro = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect?.width || el.clientWidth;
+      if (width) setScale(width / W);
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -82,7 +88,7 @@ export default function DemoPlayer({ scene, title }) {
           <span className="ml-2 truncate text-xs text-muted">{title} · {screen}</span>
           <span className="ml-auto shrink-0 rounded bg-line px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">Sample data</span>
         </div>
-        <div ref={outer} className="relative w-full overflow-hidden" style={{ height: H * scale }} aria-hidden="true">
+        <div ref={outer} className="relative w-full overflow-hidden" style={{ aspectRatio: `${W} / ${H}` }} aria-hidden="true">
           <div ref={inner} className="absolute left-0 top-0 bg-white text-ink" style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: "top left" }}>
             <View key={run} step={step} done={done} />
             {hasCursor && (

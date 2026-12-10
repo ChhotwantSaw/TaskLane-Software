@@ -36,6 +36,9 @@ module.exports = {
   // The site does not use next/image, so the built-in image endpoint (/_next/image) is switched
   // off. It has had several security advisories and should not be reachable when unused.
   images: { unoptimized: true },
+  // Stop `next dev` from creating an AGENTS.md file in the project.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
